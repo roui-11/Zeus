@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Zeus Café & Gamezone Menu</title>
+<title>قائمة زيوس | كافيه وصالة ألعاب</title>
 <meta name="claude:search" content="An animated menu for Zeus Café and Gamezone with drinks, food and gaming rates. Visitors switch between sections and tap to strike lightning. It has a dark storm look with electric blue, violet and gold.">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Chakra+Petch:wght@400;600;700&family=Cairo:wght@400;600;700&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -60,54 +60,59 @@ ul{grid-template-columns:1fr}
 .in{flex-wrap:wrap;align-content:flex-start}
 .in>div:not(.price){flex:1;min-width:0}
 .photo{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:2px solid var(--gold)}
+header p{font-size:1.25rem;line-height:1.8}
+nav button{font-size:1.1rem}
+[dir=rtl] h2{font-size:2rem;line-height:1.6}
+[dir=rtl] h3{font-size:1.25rem;line-height:1.7}
+[dir=rtl] .in p{font-size:1rem;line-height:1.7}
 </style>
 </head>
 <body>
 <!-- EDIT YOUR MENU HERE. One item per line: Name | Description | Price | Photo name (optional) | per (optional)
      A line starting with # is a section. -->
 <script type="text/plain" id="menu-items">
-# Hot drinks | Forge of the gods
-Thunder Espresso | Double shot, pure voltage | 3000 | zeus-pic.jpg |
-Olympus Latte | Silky milk and golden caramel | 5000
-Hades Hot Chocolate | Dark, thick and molten | 5500
-Athena’s Tea | Black tea with mint | 2000
+# المشروبات الساخنة | من نار الأولمب
+إسبريسو الرعد | جرعة مزدوجة بطاقة خالصة | 3000
+لاتيه الأولمب | حليب ناعم مع كراميل ذهبي | 5000
+شوكولاتة هاديس الساخنة | داكنة وغنية وكثيفة | 5500
+شاي أثينا | شاي أسود بالنعناع | 2000
 
-# Cold drinks | Poseidon’s waves
-Lightning Iced Coffee | Cold brew, vanilla, cream | 5000
-Blue Storm Mojito | Lime, mint, blue citrus | 6000
-Titan Milkshake | Oreo, lotus or strawberry | 6500
-Zeus Energy | Energy drink with berry ice | 5500
+# المشروبات الباردة | أمواج بوسيدون
+قهوة البرق المثلجة | قهوة باردة مع الفانيلا والكريمة | 5000
+موهيتو العاصفة الزرقاء | ليمون ونعناع وحمضيات زرقاء | 6000
+ميلك شيك العمالقة | أوريو أو لوتس أو فراولة | 6500
+طاقة زيوس | مشروب طاقة مع ثلج التوت | 5500
 
-# Food | Feast of Olympus
-Titan Burger | Double beef, cheese, house sauce | 9000
-Cyclops Pizza | Loaded pepperoni and mozzarella | 10000
-Golden Fleece Fries | Cheese sauce and jalapeño | 5000
-Ambrosia Waffle | Nutella, banana, ice cream | 7000
+# الأكل | مأدبة الأولمب
+برغر العمالقة | قطعتا لحم وجبن وصوص خاص | 9000
+بيتزا السايكلوب | بيبروني وموزاريلا بوفرة | 10000
+بطاطا الفروة الذهبية | صوص الجبن والهالبينو | 5000
+وافل الأمبروزيا | نوتيلا وموز وآيس كريم | 7000
 
-# Game zone | The arena
-PlayStation 5 | 2 controllers | 4000 | per hour
-Gaming PC | High refresh screen and headset | 3000 | per hour
-VR Arena | Step inside the game | 5000 | 30 minutes
-Billiards | One table, any number of friends | 6000 | per hour
+# صالة الألعاب | الحلبة
+بلايستيشن 5 | يدا تحكم | 4000 | للساعة
+كمبيوتر الألعاب | شاشة سريعة وسماعة رأس | 3000 | للساعة
+الواقع الافتراضي | ادخل إلى قلب اللعبة | 5000 | 30 دقيقة
+البلياردو | طاولة واحدة لكل أصدقائك | 6000 | للساعة
 
-# Combos | Blessings of Zeus
-Champion | 1 hour PS5, burger and soft drink | 13000
-Squad of Olympus | 2 hours PS5, pizza, 4 drinks | 28000
-Night Storm | 3 hours PC and Zeus Energy | 12000
+# العروض | هدايا زيوس
+عرض البطل | ساعة بلايستيشن وبرغر ومشروب غازي | 13000
+عرض الفريق | ساعتان بلايستيشن وبيتزا و4 مشروبات | 28000
+عاصفة الليل | 3 ساعات كمبيوتر وطاقة زيوس | 12000
 </script>
 <div id="flash"></div>
 <canvas id="sky"></canvas>
 <main>
 <header>
 <div id="cloud" aria-hidden="true"></div>
-<h1>ZEUS</h1>
-<p>Café &amp; Gamezone. Drink like a god, play like a legend.</p>
+<h1 dir="ltr">ZEUS</h1>
+<p>كافيه وصالة ألعاب. اشرب بقوة الرعد، والعب كالأساطير.</p>
 </header>
 <nav id="tabs"></nav>
 <h2 id="heading"></h2>
 <ul id="list"></ul>
 <footer>
-<p>Tap anywhere to call the lightning ⚡</p>
+<p>اضغط في أي مكان لتستدعي البرق ⚡</p>
 </footer>
 </main>
 <script>
