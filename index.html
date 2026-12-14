@@ -57,25 +57,28 @@ ul{grid-template-columns:1fr}
 }
 @media(min-width:700px){ul{grid-template-columns:repeat(2,1fr);gap:18px}}
 @media(min-width:1100px){main{max-width:1200px}ul{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
+.in{flex-wrap:wrap;align-content:flex-start}
+.in>div:not(.price){flex:1;min-width:0}
+.photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:2px solid var(--gold)}
 </style>
 </head>
 <body>
-<!-- EDIT YOUR MENU HERE. One item per line: Name | Description | Price | per (optional)
+<!-- EDIT YOUR MENU HERE. One item per line: Name | Description | Price | Photo name (optional) | per (optional)
      A line starting with # is a section. -->
 <script type="text/plain" id="menu-items">
-# المشروبات الساخنة | Forge of the gods
+# Hot drinks | Forge of the gods
 Thunder Espresso | Double shot, pure voltage | 3000
 Olympus Latte | Silky milk and golden caramel | 5000
 Hades Hot Chocolate | Dark, thick and molten | 5500
 Athena’s Tea | Black tea with mint | 2000
 
-# المشروبات الباردة | Poseidon’s waves
+# Cold drinks | Poseidon’s waves
 Lightning Iced Coffee | Cold brew, vanilla, cream | 5000
 Blue Storm Mojito | Lime, mint, blue citrus | 6000
 Titan Milkshake | Oreo, lotus or strawberry | 6500
 Zeus Energy | Energy drink with berry ice | 5500
 
-# اكل | Feast of Olympus
+# Food | Feast of Olympus
 Titan Burger | Double beef, cheese, house sauce | 9000
 Cyclops Pizza | Loaded pepperoni and mozzarella | 10000
 Golden Fleece Fries | Cheese sauce and jalapeño | 5000
@@ -87,7 +90,7 @@ Gaming PC | High refresh screen and headset | 3000 | per hour
 VR Arena | Step inside the game | 5000 | 30 minutes
 Billiards | One table, any number of friends | 6000 | per hour
 
-# الاراكيل | Blessings of Zeus
+# Combos | Blessings of Zeus
 Champion | 1 hour PS5, burger and soft drink | 13000
 Squad of Olympus | 2 hours PS5, pizza, 4 drinks | 28000
 Night Storm | 3 hours PC and Zeus Energy | 12000
@@ -98,7 +101,7 @@ Night Storm | 3 hours PC and Zeus Energy | 12000
 <header>
 <div id="cloud" aria-hidden="true"></div>
 <h1>ZEUS</h1>
-<p>Café &amp; Gamezone.</p>
+<p>Café &amp; Gamezone. Drink like a god, play like a legend.</p>
 </header>
 <nav id="tabs"></nav>
 <h2 id="heading"></h2>
@@ -115,7 +118,7 @@ function show(name){
  list.dir=menu[name][1].some(i=>AR.test(i[1]))?"rtl":"ltr";$("heading").dir="auto";
  const [title,items]=menu[name];
  $("heading").textContent=title;
- list.innerHTML=items.map((i,n)=>`<li style="animation-delay:${n*.09}s"><div class="in"><div><h3 dir="auto">${i[1]}</h3><p dir="auto">${i[2]}</p></div><div class="price">${i[3].toLocaleString("en-US")}<small dir="auto">${AR.test(i[1])?"د.ع":"IQD"} ${i[4]||""}</small></div></div></li>`).join("");
+ list.innerHTML=items.map((i,n)=>`<li style="animation-delay:${n*.09}s"><div class="in">${i[5]?`<img class="photo" src="${i[5]}" alt="" onerror="this.remove()">`:""}<div><h3 dir="auto">${i[1]}</h3><p dir="auto">${i[2]}</p></div><div class="price">${i[3].toLocaleString("en-US")}<small dir="auto">${AR.test(i[1])?"د.ع":"IQD"} ${i[4]||""}</small></div></div></li>`).join("");
  [...tabs.children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===name));
 }
 function build(){tabs.textContent="";tabs.dir=Object.keys(menu).some(k=>AR.test(k))?"rtl":"ltr";Object.keys(menu).forEach(name=>{const b=document.createElement("button");b.textContent=name;b.onclick=()=>show(name);tabs.appendChild(b)});show(Object.keys(menu)[0])}
@@ -127,8 +130,9 @@ function read(text){
   line=line.trim();if(!line||line.startsWith("//"))return;
   const p=line.replace(/^#\s*/,"").split("|").map(v=>v.trim());
   if(line.startsWith("#")){list=[];out[p[0]]=[p[1]||p[0],list];return}
-  const [name,desc="",price="",per=""]=p;
-  if(list)list.push(["",esc(name),esc(desc),Number(price.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[^0-9.]/g,"")),esc(per)]);
+  const [name,desc="",price="",...more]=p,IMG=/\.(jpe?g|png|webp|gif)$/i;
+  const photo=more.find(v=>IMG.test(v)),per=more.find(v=>v&&!IMG.test(v))||"";
+  if(list)list.push(["",esc(name),esc(desc),Number(price.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[^0-9.]/g,"")),esc(per),photo?"images/"+encodeURIComponent(photo):""]);
  });
  return out;
 }
